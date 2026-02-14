@@ -90,12 +90,13 @@ export default function App() {
   };
 
   const disconnect = () => {
+    const ws = wsRef.current;
+    wsRef.current = null;
     try {
-      wsRef.current?.close();
+      ws?.close();
     } catch {
       // ignore
     }
-    wsRef.current = null;
     setStatus('disconnected');
     setState(null);
     setSelectedResultId(null);
@@ -114,6 +115,7 @@ export default function App() {
     wsRef.current = ws;
 
     ws.onopen = () => {
+      if (wsRef.current !== ws) return;
       setStatus('connected');
       ws.send(
         JSON.stringify({
@@ -124,10 +126,17 @@ export default function App() {
         } satisfies ClientToServerMessage)
       );
     };
-    ws.onclose = () => setStatus('disconnected');
-    ws.onerror = () => setError('연결 오류가 발생했어요.');
+    ws.onclose = () => {
+      if (wsRef.current !== ws) return;
+      setStatus('disconnected');
+    };
+    ws.onerror = () => {
+      if (wsRef.current !== ws) return;
+      setError('연결 오류가 발생했어요.');
+    };
 
     ws.onmessage = (evt) => {
+      if (wsRef.current !== ws) return;
       try {
         const msg = JSON.parse(evt.data) as ServerToClientMessage;
         if (msg.type === 'state') {
