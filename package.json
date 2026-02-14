@@ -1,0 +1,20 @@
+{
+  "name": "yutnori-family",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @yut/web",
+    "dev:edge": "npm run dev -w @yut/edge",
+    "dev:server": "npm run dev -w @yut/server",
+    "dev:web": "npm run dev -w @yut/web",
+    "build": "npm run build -w @yut/shared && npm run build -w @yut/server && npm run build -w @yut/web",
+    "lint": "npm run lint -w @yut/web",
+    "format": "npm run format -w @yut/web",
+    "deploy:edge": "npm run deploy -w @yut/edge"
+  }
+}

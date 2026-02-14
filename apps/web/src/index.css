@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;700&display=swap');
+
+:root {
+  --bg0: #fef6d5;
+  --bg1: #ffe4b5;
+  --ink: #132a13;
+  --card: rgba(255, 255, 255, 0.72);
+  --stroke: rgba(19, 42, 19, 0.14);
+
+  --teamA: #1d4ed8;
+  --teamB: #dc2626;
+
+  --accent: #0f766e;
+  --accent2: #ea580c;
+
+  font-family: Nunito, system-ui, -apple-system, Segoe UI, sans-serif;
+  color: var(--ink);
+  background: radial-gradient(1200px 800px at 10% 10%, var(--bg0), transparent 60%),
+    radial-gradient(1200px 800px at 90% 30%, #ffd9a3, transparent 55%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+#root {
+  min-height: 100%;
+}
+
+@keyframes popIn {
+  from {
+    transform: translateY(8px) scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
